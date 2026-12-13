@@ -1,0 +1,20 @@
+"""Write the fridge-light one-liner to entry.txt."""
+
+import os
+
+LINE = (
+    "I see you at 3 a.m. eating the last birthday-cake slice with 'DAD' "
+    "in icing 'to even the edges' — at breakfast you'll blame the "
+    "toddler, who can't spell yet."
+)
+
+
+def main():
+    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+    os.makedirs(out_dir, exist_ok=True)
+    with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as f:
+        f.write(LINE + "\n")
+
+
+if __name__ == "__main__":
+    main()
